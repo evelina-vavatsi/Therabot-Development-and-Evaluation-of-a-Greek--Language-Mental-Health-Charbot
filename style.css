@@ -1,0 +1,21 @@
+Home.py
+import streamlit as st
+import random, time
+from pathlib import Path
+
+
+st.set_page_config(page_title="Therabot", page_icon="🧠", layout="wide")
+
+# --- CSS helper ---
+def inject_css(path: str):
+    css_path = Path(path)
+    # st.write("CSS:", css_path.resolve())  # (προαιρετικό debug)
+    css = css_path.read_text(encoding="utf-8")
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+
+# --- ΚΑΛΕΣΕ ΤΟ ΕΔΩ (μετά το set_page_config) ---
+inject_css("static/styles.css")
+
+# ...συνέχεια του Home.py σου...
+st.title("Therabot")
+
